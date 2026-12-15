@@ -1,0 +1,32 @@
+/* Reserve the copy first. The iris occupies the remaining space. */
+@media(max-width:680px) and (orientation:portrait){
+ .cover{display:flex;flex-direction:column;justify-content:flex-start;min-height:100vh;min-height:100svh;padding-block:calc(min(5vw,3svh) + env(safe-area-inset-top)) calc(clamp(18px,4svh,38px) + env(safe-area-inset-bottom))}
+ .mast-in,.lede{flex:none}
+ .lede{margin:0}
+ .lede h1{font-size:clamp(38px,min(12vw,7.6svh),64px)}
+ .lede p{font-size:clamp(16px,min(4.5vw,3svh),20px);margin-block:clamp(10px,2.1svh,18px) clamp(14px,2.8svh,24px)}
+ .botanic{position:relative;inset:auto;width:100vw;margin-inline:calc(-1 * var(--pad));transform:none;flex:1 0 12px;container-type:size}
+ #plant{position:absolute;top:3vw;right:-1vw;width:66vw;width:clamp(56vw,102cqh,90vw);transform:rotate(-29deg);transform-origin:50% 20%}
+ @container (max-aspect-ratio: 3/2){#plant{right:-5vw}}
+ @container (min-aspect-ratio: 23/10){#plant{right:-7vw}}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .cover{min-height:100svh;padding-block:calc(4svh + env(safe-area-inset-top)) calc(4svh + env(safe-area-inset-bottom))}
+ .mast-in{width:min(46vw,92svh)}
+ .lede{width:54%;margin-top:4svh}
+ .lede h1{font-size:clamp(32px,11svh,52px)}
+ .lede h1 br{display:none}
+ .lede h1 em:before{content:' '}
+ .lede p{font-size:16px;margin:10px 0 14px;max-width:33ch}
+ .botanic{width:49vw;right:-8vw;top:4svh;transform:none}
+ .down{display:none}
+}
+
+.secret .app-icon{position:static;display:block;width:clamp(68px,6.2vw,108px);height:auto;mix-blend-mode:normal;filter:drop-shadow(0 4px 9px #061c3517);margin:0 0 clamp(18px,1.7vw,32px)}
+@media(max-width:680px){.secret .app-icon{width:64px;margin:0 auto 20px}}
+@media(max-width:680px) and (orientation:portrait) and (max-height:470px){
+ .cover{padding-block:10px 16px}
+ .mast-in{width:80%}
+ .lede h1{font-size:36px}
+ .lede p{font-size:16px;line-height:1.3;margin:10px 0 14px}
+}

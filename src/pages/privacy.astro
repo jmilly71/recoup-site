@@ -1,113 +1,53 @@
 ---
-import Base from '../layouts/Base.astro';
-import { site } from '../config';
+import edition from '../styles/iris/edition.css?raw';
+import pocket from '../styles/iris/pocket.css?raw';
+import layout from '../styles/iris/reading-silk.css?raw';
+import fonts from '../styles/iris/fonts.css?raw';
+const title = "Privacy Policy — Rēcoup";
+const description = "How Rēcoup handles your data, device backups, and notifications.";
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
-
-<Base
-  title="Privacy Policy · Rēcoup"
-  description="Rēcoup collects nothing. All data stays on your iPhone: no accounts, no servers, no analytics, no third parties."
->
-  <div class="wrap">
-    <article class="prose-page">
-      <h1>Privacy Policy</h1>
-      <p class="muted effective">
-        Effective {site.privacyEffectiveDate} · Applies to the {site.name} iOS app ({site.bundleId})
-      </p>
-
-      <h2>What Rēcoup stores, and where</h2>
-      <p>
-        Rēcoup stores the things you put into it: the cards you add, which benefits you&rsquo;re
-        enrolled in, the credits you&rsquo;ve claimed, and your settings. All of it lives in a
-        local SQLite database inside the app&rsquo;s private storage on your iPhone. It is never
-        transmitted anywhere.
-      </p>
-
-      <h2>What leaves your device</h2>
-      <p>
-        None of your data. Rēcoup has no backend and no account system. The app doesn&rsquo;t
-        send your data to us (there is no &ldquo;us&rdquo; server-side) or to anyone else.
-        Everything the app shows you is computed on your device.
-      </p>
-      <p>
-        The app makes one kind of network request: about once a day it downloads the public card
-        and benefit catalog from recoupbenefits.app, so values stay current when an issuer changes
-        a credit. It&rsquo;s a plain file download, the same file for everyone, and it carries
-        nothing about you, your cards, or your credits. Like any website, our host (Cloudflare)
-        sees the IP address a request comes from; Rēcoup doesn&rsquo;t log or keep it.
-      </p>
-      <p>
-        If you tap &ldquo;Ask for it&rdquo; to request a card the app doesn&rsquo;t cover yet, Rēcoup
-        opens a draft in your Mail app. Nothing is sent unless you send it yourself, and then
-        it&rsquo;s an ordinary email to us.
-      </p>
-
-      <h2>Analytics, tracking, and third parties</h2>
-      <p>
-        Rēcoup contains no analytics, no advertising SDKs, no crash-reporting frameworks, and no
-        third-party code that phones home. We don&rsquo;t buy, sell, or share personal data. We
-        never have it in the first place. Rēcoup&rsquo;s App Store privacy label is
-        <strong>&ldquo;Data Not Collected&rdquo;</strong> because that is literally the design.
-      </p>
-
-      <h2>Notifications</h2>
-      <p>
-        If you turn on reminders, they are scheduled as local notifications by iOS on your
-        device. No push server is involved, and reminder contents never leave your iPhone.
-      </p>
-
-      <h2>Backups</h2>
-      <p>
-        Your Rēcoup data is part of the app&rsquo;s storage, so it may be included in the device
-        backups you control, iCloud Backup or a computer backup, like any other app&rsquo;s
-        data. Those backups are yours, handled by Apple&rsquo;s systems under Apple&rsquo;s
-        terms; Rēcoup has no access to them. Deleting the app deletes its data from your device.
-      </p>
-
-      <h2>Apple</h2>
-      <p>
-        Standard platform mechanics still apply: Apple processes your App Store download, and if
-        you have opted in to &ldquo;Share with App Developers&rdquo; in iOS settings, Apple may
-        share aggregated, anonymized crash reports with the developer. That sharing is between
-        you and Apple, and it does not include the data you&rsquo;ve entered in Rēcoup.
-      </p>
-
-      <h2>This website</h2>
-      <p>
-        This site is static and sets no cookies, so there&rsquo;s no cookie banner, and there is
-        no advertising, no cross-site tracking, and no fingerprinting. To gauge how many people
-        visit, we use Cloudflare Web Analytics, which counts page views in aggregate without
-        cookies and without identifying you or following you around the web. Our hosting provider
-        processes requests in order to serve the pages.
-      </p>
-      <p>
-        The one exception is the launch-updates signup: if you enter your email address to hear
-        when Rēcoup ships, that address is sent to Buttondown, the email service that delivers
-        the update, and is used for nothing else. It&rsquo;s the only form on the site, it&rsquo;s
-        entirely optional, and the app itself never asks for your email.
-      </p>
-
-      <h2>Children</h2>
-      <p>Rēcoup doesn&rsquo;t collect personal information from anyone, including children.</p>
-
-      <h2>Changes to this policy</h2>
-      <p>
-        If Rēcoup ever changes in a way that affects this policy, we&rsquo;ll update this page
-        and the effective date above. The bar is simple: if the app ever started collecting
-        anything, this policy would say so plainly, before it happened.
-      </p>
-
-      <h2>Contact</h2>
-      <p>
-        Questions about privacy?
-        <a href={`mailto:${site.supportEmail}?subject=R%C4%93coup%20privacy`}>Email me</a>.
-      </p>
-    </article>
-  </div>
-</Base>
-
-<style>
-  .effective {
-    font-size: 0.9rem;
-    margin-bottom: 2.4em;
-  }
-</style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" href="/recoup-app.webp" type="image/webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:site_name" content="Rēcoup">
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content="https://recoupbenefits.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style is:inline set:html={[fonts, edition, layout, pocket].join('\n')} />
+</head>
+<body class="privacy"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 980 272"><g fill="currentColor" fill-rule="evenodd">
+<path d="M0 6H99C152 6 181 30 181 75Q181 124 138 140L187 215H121L80 147H56V215H0ZM56 51V103H95Q124 103 124 76Q124 51 95 51Z" transform="translate(0 0) scale(0.925 1)"/>
+<path d="M195 0H298V32H195ZM326 149H216Q219 182 249 182Q270 182 277 168H325C316 202 289 219 248 219C196 219 164 187 164 136C164 84 198 51 247 51C300 51 329 88 326 149ZM217 119H274Q271 90 246 90Q222 90 217 119Z" transform="translate(16.5 0) scale(0.93 1)"/>
+<path d="M492 119H440Q436 94 414 94C393 94 384 111 384 135S393 177 414 177Q436 177 440 152H492C487 195 458 219 414 219C362 219 330 187 330 135C330 85 364 51 414 51C458 51 488 77 492 119Z" transform="translate(15.5 0) scale(0.95 1)"/>
+<path d="M579 51C630 51 664 84 664 135C664 187 630 219 579 219S494 187 494 135C494 84 528 51 579 51ZM579 94C559 94 549 111 549 135S559 177 579 177S609 159 609 135S599 94 579 94Z" transform="translate(26.5 0) scale(0.94 1)"/>
+<path d="M669 55H723V145Q723 175 746 175Q772 175 772 144V55H826V215H774V195Q758 219 724 219Q669 219 669 157Z" transform="translate(17 0) scale(0.96 1)"/>
+<path d="M837 55H888V75Q904 51 934 51C979 51 1005 85 1005 135C1005 185 979 219 935 219Q906 219 891 199V272H837ZM920 95C900 95 890 112 890 135C890 160 900 176 920 176C941 176 951 158 951 135C951 112 941 95 920 95Z" transform="translate(27 0) scale(0.948 1)"/>
+</g></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a><nav class="shown" aria-label="Main"><a class="brand" href="/" aria-label="Rēcoup home"><svg viewBox="0 0 980 272"><use href="#mark"/></svg></a><a href="/support/">Support</a><a aria-current="page" href="/privacy/">Privacy</a><a class="action" href="https://apps.apple.com/us/app/id6789943575">Download<span> for iPhone</span></a></nav>
+<main id="main">
+<header><h1>Privacy <em>Policy</em></h1><p> Effective November 1, 2026<br>Applies to the Rēcoup iOS app (com.jmilly.recoup) </p><img src="/privacy-silk.svg" alt="" width="600" height="620"></header>
+<article><section><h2>What Rēcoup stores, <em>and where</em></h2> <p> Rēcoup stores the things you put into it: the cards you add, which benefits you&rsquo;re enrolled in, the credits you&rsquo;ve claimed, and your settings. All of it lives in a local SQLite database inside the app&rsquo;s private storage on your iPhone. It is never transmitted anywhere. </p></section>
+<section><h2>What leaves <em>your device</em></h2> <p> None of your data. Rēcoup has no backend and no account system. The app doesn&rsquo;t send your data to us (there is no &ldquo;us&rdquo; server-side) or to anyone else. Everything the app shows you is computed on your device. </p> <p> The app makes one kind of network request: about once a day it downloads the public card and benefit catalog from recoupbenefits.app, so values stay current when an issuer changes a credit. It&rsquo;s a plain file download, the same file for everyone, and it carries nothing about you, your cards, or your credits. Like any website, our host (Cloudflare) sees the IP address a request comes from; Rēcoup doesn&rsquo;t log or keep it. </p> <p> If you tap &ldquo;Ask for it&rdquo; to request a card the app doesn&rsquo;t cover yet, Rēcoup opens a draft in your Mail app. Nothing is sent unless you send it yourself, and then it&rsquo;s an ordinary email to us. </p></section>
+<section><h2>Analytics, tracking, <em>and third parties</em></h2> <p> Rēcoup contains no analytics, no advertising SDKs, no crash-reporting frameworks, and no third-party code that phones home. We don&rsquo;t buy, sell, or share personal data. We never have it in the first place. Rēcoup&rsquo;s App Store privacy label is <strong>&ldquo;Data Not Collected&rdquo;</strong> because that is literally the design. </p></section>
+<section><h2>Notifications</h2> <p> If you turn on reminders, they are scheduled as local notifications by iOS on your device. No push server is involved, and reminder contents never leave your iPhone. </p></section>
+<section><h2>Backups</h2> <p> Your Rēcoup data is part of the app&rsquo;s storage, so it may be included in the device backups you control, iCloud Backup or a computer backup, like any other app&rsquo;s data. Those backups are yours, handled by Apple&rsquo;s systems under Apple&rsquo;s terms; Rēcoup has no access to them. Deleting the app deletes its data from your device. </p></section>
+<section><h2>Apple</h2> <p> Standard platform mechanics still apply: Apple processes your App Store download, and if you have opted in to &ldquo;Share with App Developers&rdquo; in iOS settings, Apple may share aggregated, anonymized crash reports with the developer. That sharing is between you and Apple, and it does not include the data you&rsquo;ve entered in Rēcoup. </p></section>
+<section><h2>This <em>website</em></h2> <p> This site is static and sets no cookies, so there&rsquo;s no cookie banner, and there is no advertising, no cross-site tracking, and no fingerprinting. To gauge how many people visit, we use Cloudflare Web Analytics, which counts page views in aggregate without cookies and without identifying you or following you around the web. Our hosting provider processes requests in order to serve the pages. </p> <p> The one exception is the launch-updates signup: if you enter your email address to hear when Rēcoup ships, that address is sent to Buttondown, the email service that delivers the update, and is used for nothing else. It&rsquo;s the only form on the site, it&rsquo;s entirely optional, and the app itself never asks for your email. </p></section>
+<section><h2>Children</h2> <p>Rēcoup doesn&rsquo;t collect personal information from anyone, including children.</p></section>
+<section><h2>Changes to <em>this policy</em></h2> <p> If Rēcoup ever changes in a way that affects this policy, we&rsquo;ll update this page and the effective date above. The bar is simple: if the app ever started collecting anything, this policy would say so plainly, before it happened. </p></section>
+<section><h2>Contact</h2> <p> Questions about privacy? <a href="mailto:jmilly@me.com?subject=R%C4%93coup%20privacy">Email me</a>. </p></section></article>
+</main><footer><small>© 2026 Rēcoup</small><a href="/support/">Support</a><a aria-current="page" href="/privacy/">Privacy</a></footer><script is:inline src="/reading-fit.js"></script></body></html>
