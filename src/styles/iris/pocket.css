@@ -22,8 +22,8 @@ footer{padding-bottom:calc(2em + env(safe-area-inset-bottom))}
  .controls button{width:44px;flex:none}
  .switch{padding:2px}
  .switch button{padding:.5em clamp(9px,3vw,16px)}
- .gallery-head{display:block}
- .tools{margin-top:20px}
+ .gallery-head{display:flex;align-items:center;flex-wrap:wrap;gap:14px 8px}
+ .gallery-head .tools,.gallery-head .controls{margin-top:0}
  #strip li{min-width:0}
  #strip{scroll-padding-inline:var(--pad);margin-top:24px}
  .caption{padding-top:16px;font-size:14px;align-items:baseline}
