@@ -1,72 +1,65 @@
 # Launch status and remaining work (Rēcoup site)
 
 A plain checklist that survives session resets. This is the static marketing
-site for the Rēcoup iOS app.
+site for the Rēcoup iOS app, and since Catalog v19 it is also app
+infrastructure: the app downloads `/catalog/v1.json` about once a day, so site
+uptime now matters beyond marketing.
 
-## Status: LAUNCHED (2026-08-20)
+## Status: LAUNCHED, iris redesign live (December 2026)
 
-Rēcoup is live on the App Store (United States only, iPhone, iOS 16.4 and up).
-The site is in launched mode: every call to action (header, hero, closing card)
-shows Apple's official "Download on the App Store" badge, linking to
-https://apps.apple.com/us/app/id6789943575 (the id-only form, which survives a
-slug change and avoids encoding the macron in "Rēcoup"). The email signup is no
-longer shown.
+Rēcoup is live on the App Store (United States only, iPhone, iOS 16.4 and up),
+linked as https://apps.apple.com/us/app/id6789943575 (the id-only form). The
+site runs the iris redesign: hand-lettered Rēcoup wordmark, EB Garamond display
+accents, a procedurally drawn iris engraving (public/iris.js, drawn at page
+load, inverted for dark mode), an interactive fee picker, a scroll-pinned
+three-step story, and a carousel of real build 30 captures served as
+responsive webp. All color pairs measure WCAG AA or better in both themes
+(weakest 5.86:1). Calls to action are text links, not Apple's badge, so no
+Apple trademark line is required.
 
-The switch lives in `src/config.ts`: `launchState` is 'launched' and
-`site.appStoreUrl` holds the live link. To pull the site back to email capture
-(for example if the listing is ever withdrawn), set `launchState` to
-'prelaunch'.
+## Decisions on record
 
-## The badge
-
-Both of Apple's official US lockups, inlined verbatim and never redrawn or
-recolored:
-
-- `src/assets/app-store-badge.svg`: the black lockup, fetched directly from
-  developer.apple.com, shown on light surfaces.
-- `src/assets/app-store-badge-white.svg`: the white lockup (white face, black
-  keyline and text, Apple's variant for dark backgrounds), shown on dark
-  surfaces. Sourced from a package that vendors Apple's localized badge set;
-  authenticity was verified before use (its black sibling is path-for-path
-  identical to Apple's own file, and the white file carries Apple's export
-  marker and matching frame geometry).
-
-The swap follows `prefers-color-scheme` and honors an explicit `data-theme`
-override, the same pattern as the app screenshots. At 165px wide the badge sits
-above Apple's 40px minimum with more than quarter-height clear space around it.
+- The fee picker and closing art use real issuer card images (Amex specimen
+  art, Delta, both Sapphires). Industry precedent exists (CardPointers,
+  MaxRewards), but it is the one element a trademark letter could target. The
+  fallback is the per-card flower engravings. Keep or swap is John's call.
+- The old PNG-only image rule is retired: screenshots ship as responsive webp.
+  The 1320x2868 PNG masters stay in public/screens/ with MANIFEST.md as the
+  source of record for the webp derivatives.
+- The email signup is gone sitewide (launched mode). The privacy policy says
+  plainly that the site has no forms.
 
 ## Still to do
 
-Nothing is open right now.
+- iPhone Duo preview: the gallery has a hidden Duo mode (render(duo) in
+  public/story-retina.js) that composes two screens side by side, captioned as
+  layout studies. It stays hidden until dedicated Duo captures come from the
+  iOS side. Light and dark preview renders of the hidden mode were generated
+  2026-12-17 for John.
+- Source of record drift: production (this repo) is now ahead of
+  jmd-projects/recoup-site, which still holds the pre-iris design. Decide
+  whether to mirror back or declare this repo the only source.
+- Shelf life: the build 30 captures say "November" and "14 days left".
+  Recapture when that reads stale (notes in the app repo at
+  design/site/README-screens.md).
 
-- DONE 2026-08-29: screenshots re-shot. All 17 assets (8 light, 8 dark, dark
-  hero; the light hero is the same capture as the light Today slide) now come
-  from 1.0.1 build 26, released 2026-08-26, pulled from the app repo
-  (`jmilly71/recoup`, commit 6857077, `design/site/screens` and
-  `screens-dark`). Alt text and `public/screens/MANIFEST.md` updated to match
-  (August, net +$186, Amex Platinum on slide 04). The retired 09/10 files and
-  the stale hero 2x assets were deleted; the hero serves the native 1320x2868
-  capture, which covers its rendered size.
-- Shelf life to watch: the captures say "August" and "4 days left". Recapture
-  when that reads stale or when the app's type or colors change again (notes in
-  the app repo at `design/site/README-screens.md`).
+## Verified on 2026-12-17 (no action needed)
 
-## Already verified on 2026-08-20 (no action needed)
-
-- Copy is current. The site does not quote the renamed onboarding step.
-- Type scale is the site's own, with body text at 17px. It does not inherit the
-  app's old "reads small" problem.
-- Color contrast passes WCAG AA everywhere, measured rather than assumed: light
-  body grey 5.21:1, dark body grey 7.16:1, footer 6.28:1, headings above the
-  floor.
-- Dark mode is shown through the dark screenshots and dark page surfaces, not
-  claimed in copy.
-- The closing card carries a one-line availability note under the badge ("For
-  iPhone, on the U.S. App Store."), so a visitor outside the United States is
-  not sent to a dead App Store page.
+- No em or en dashes anywhere in rendered HTML (titles and the gallery counter
+  were the last holdouts, fixed in the iris polish pass).
+- Privacy policy matches reality: daily catalog download and the "Ask for it"
+  mail draft are disclosed; the stale signup-form paragraph is gone; effective
+  date December 17, 2026.
+- The availability note ("For iPhone, on the U.S. App Store.") is back under
+  the closing call to action.
+- og.png is the iris brand (wordmark, Garamond headline, procedural iris),
+  1200x630.
+- The 404 page matches the iris design and the old Base/global/component layer
+  is deleted. story-viewport.js (unused) is deleted; story-retina.js is the
+  live script.
 
 ## Where this lives
 
-Source of record: repo `jmilly71/jmd-projects`, folder `recoup-site/`, branch
-`claude/recoup-landing-site-eymgeh`. The production site is a separate repo
-(`jmilly71/recoup-site`) deployed on Cloudflare; changes here are mirrored there.
+Production repo: jmilly71/recoup-site, branch main, deployed by Cloudflare on
+push. The jmd-projects container repo holds the pre-iris history on branch
+claude/recoup-landing-site-eymgeh (PR #11).

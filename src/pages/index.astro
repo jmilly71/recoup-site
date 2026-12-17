@@ -4,7 +4,7 @@ import pocket from '../styles/iris/pocket.css?raw';
 import layout from '../styles/iris/iris-layout.css?raw';
 import fonts from '../styles/iris/fonts.css?raw';
 import intro from '../styles/iris/intro.css?raw';
-const title = "Rēcoup — Private credit card benefit tracking for iPhone";
+const title = "Rēcoup · Private credit card benefit tracking for iPhone";
 const description = "See what you get back for your annual fees. Track your credit card benefits privately on your iPhone.";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -27,6 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <meta property="og:image" content="https://recoupbenefits.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style is:inline set:html={[fonts, intro, edition, pocket, layout].join('\n')} />
+<noscript><style>nav{transform:none;visibility:visible}</style></noscript>
 </head>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="mark" viewBox="0 0 980 272"><g fill="currentColor" fill-rule="evenodd">
@@ -74,7 +75,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 <section id="privacy" class="chapter">
 <div id="get" class="secret lift"><div class="iris-detail"><img width="887" height="1774" alt=""></div><div><img class="app-icon" src="recoup-app.webp" width="400" height="400" loading="lazy" alt="Rēcoup app icon"><h2>Between you<br> <em>and your iPhone.</em></h2>
-<p>You never have to hand over a card number or bank login. Your history stays on your phone. Even the reminders come from your device.</p><a class="action" href="https://apps.apple.com/us/app/id6789943575">Download for iPhone</a></div></div></section>
+<p>You never have to hand over a card number or bank login. Your history stays on your phone. Even the reminders come from your device.</p><a class="action" href="https://apps.apple.com/us/app/id6789943575">Download for iPhone</a><p class="avail">For iPhone, on the U.S. App Store.</p></div></div></section>
 </main><footer><small>© 2026 Rēcoup</small><a href="/support/">Support</a><a href="/privacy/">Privacy</a></footer>
 
 <script is:inline src="iris.js"></script><script is:inline src="story-retina.js"></script></body></html>

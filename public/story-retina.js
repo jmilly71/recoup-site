@@ -115,7 +115,7 @@ function showRange(){
  }
  const first=Math.floor((strip.scrollLeft+2)/stride());
  const last=strip.scrollLeft>=strip.scrollWidth-strip.clientWidth-3?strip.children.length:Math.min(strip.children.length,first+Math.max(1,Math.floor((strip.clientWidth+3)/stride())));
- el('#position').textContent=(last>first+1?(first+1)+'–':'')+last+' / '+strip.children.length;
+ el('#position').textContent=(last>first+1?(first+1)+'-':'')+last+' / '+strip.children.length;
 }
 function slide(dir){
  const max=strip.scrollWidth-strip.clientWidth;
