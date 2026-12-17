@@ -89,6 +89,7 @@ output{font-variant-numeric:lining-nums;font-size:11.25vw;color:var(--green);lin
 .secret h2{font-size:6.21vw;line-height:1.07}
 .secret p{max-width:26em;margin:1em 0;font-size:1.15em}
 .secret .action{margin-top:.5em}
+.avail{margin-top:1.3em;color:var(--quiet);font-size:clamp(13px,1vw,19px)}
 #strip h3{font-weight:500}
 .caption{font-size:clamp(14px,1.1vw,24px);color:var(--quiet)}
 footer{padding-block:2em;border-top:1px solid var(--line);font-size:clamp(14px,1.08vw,18px);font-weight:450}

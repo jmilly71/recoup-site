@@ -35,7 +35,7 @@ export const site = {
    */
   emailSignupTag: 'recoup' as string | null,
 
-  privacyEffectiveDate: 'November 1, 2026',
+  privacyEffectiveDate: 'December 17, 2026',
 } as const;
 
 /**
