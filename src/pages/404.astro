@@ -1,44 +1,30 @@
 ---
-import edition from '../styles/iris/edition.css?raw';
-import fonts from '../styles/iris/fonts.css?raw';
-const title = "Page not found · Rēcoup";
+import Base from '../layouts/Base.astro';
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>{title}</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="/recoup-app.webp" type="image/webp">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style is:inline set:html={[fonts, edition].join('\n')} />
+
+<Base title="Page not found · Rēcoup" description="That page doesn't exist.">
+  <div class="wrap">
+    <div class="nf">
+      <p class="eyebrow">404</p>
+      <h1>Not in the catalog.</h1>
+      <p class="lead">This page doesn&rsquo;t exist. Maybe it was never enrolled.</p>
+      <p><a class="btn btn-primary" href="/">Back to the home page</a></p>
+    </div>
+  </div>
+</Base>
+
 <style>
-main{min-height:82svh;display:grid;place-content:center;text-align:center;padding:110px var(--pad) 40px}
-main p{margin:1.1em auto 1.8em;max-width:26em;color:var(--quiet)}
-.code{font:italic clamp(15px,1.2vw,22px) Garamond,Georgia,serif;color:var(--green);letter-spacing:.14em;margin-bottom:.4em}
+  .nf {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-block: clamp(5rem, 14vw, 9rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+  }
 </style>
-</head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="mark" viewBox="0 0 980 272"><g fill="currentColor" fill-rule="evenodd">
-<path d="M0 6H99C152 6 181 30 181 75Q181 124 138 140L187 215H121L80 147H56V215H0ZM56 51V103H95Q124 103 124 76Q124 51 95 51Z" transform="translate(0 0) scale(0.925 1)"/>
-<path d="M195 0H298V32H195ZM326 149H216Q219 182 249 182Q270 182 277 168H325C316 202 289 219 248 219C196 219 164 187 164 136C164 84 198 51 247 51C300 51 329 88 326 149ZM217 119H274Q271 90 246 90Q222 90 217 119Z" transform="translate(16.5 0) scale(0.93 1)"/>
-<path d="M492 119H440Q436 94 414 94C393 94 384 111 384 135S393 177 414 177Q436 177 440 152H492C487 195 458 219 414 219C362 219 330 187 330 135C330 85 364 51 414 51C458 51 488 77 492 119Z" transform="translate(15.5 0) scale(0.95 1)"/>
-<path d="M579 51C630 51 664 84 664 135C664 187 630 219 579 219S494 187 494 135C494 84 528 51 579 51ZM579 94C559 94 549 111 549 135S559 177 579 177S609 159 609 135S599 94 579 94Z" transform="translate(26.5 0) scale(0.94 1)"/>
-<path d="M669 55H723V145Q723 175 746 175Q772 175 772 144V55H826V215H774V195Q758 219 724 219Q669 219 669 157Z" transform="translate(17 0) scale(0.96 1)"/>
-<path d="M837 55H888V75Q904 51 934 51C979 51 1005 85 1005 135C1005 185 979 219 935 219Q906 219 891 199V272H837ZM920 95C900 95 890 112 890 135C890 160 900 176 920 176C941 176 951 158 951 135C951 112 941 95 920 95Z" transform="translate(27 0) scale(0.948 1)"/>
-</g></symbol>
-</defs></svg>
-<nav class="shown" aria-label="Main"><a class="brand" href="/" aria-label="Rēcoup home"><svg viewBox="0 0 980 272"><use href="#mark"/></svg></a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a class="action" href="https://apps.apple.com/us/app/id6789943575">Download<span> for iPhone</span></a></nav>
-<main id="main">
-<div>
-<p class="code">404</p>
-<h1>Not in <em>the catalog.</em></h1>
-<p>This page doesn&rsquo;t exist. Maybe it was never enrolled.</p>
-<a class="action" href="/">Back to the home page</a>
-</div>
-</main>
-<footer><small>© 2026 Rēcoup</small><a href="/support/">Support</a><a href="/privacy/">Privacy</a></footer>
-</body></html>
